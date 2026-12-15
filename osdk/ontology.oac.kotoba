@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-6
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.isco6agricultureops.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-6")
+  (:iri-base "https://itonami.cloud/ns/isco6-agriculture-ops#")
+
+  (class :isco6-agriculture-ops/FarmWorkerProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:isco6-agriculture-ops/DomainGovernedArtifact])
+    (:primary-key :isco6-agriculture-ops/entityId)
+    (:required [:isco6-agriculture-ops/entityId :isco6-agriculture-ops/iscoCode :isco6-agriculture-ops/workerName :isco6-agriculture-ops/regionCode :isco6-agriculture-ops/registrationDate :isco6-agriculture-ops/activeStatus])
+    (:invariant "Every FarmWorkerProfile must carry a valid ISCO-08 major group 6 code and a non-null registrationDate before evidence collection begins.")
+    (:meaning "Establishes and validates the identity of a skilled agricultural worker within the ISCO-08 major group 6 taxonomy, ensuring fair-hiring comp"))
+
+  (class :isco6-agriculture-ops/EvidenceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:isco6-agriculture-ops/DomainGovernedArtifact])
+    (:primary-key :isco6-agriculture-ops/entityId)
+    (:required [:isco6-agriculture-ops/entityId :isco6-agriculture-ops/evidenceType :isco6-agriculture-ops/sourceScript :isco6-agriculture-ops/capturedAt :isco6-agriculture-ops/verified :isco6-agriculture-ops/confidenceScore])
+    (:invariant "An EvidenceRecord with verified=true must not have its sourceScript, capturedAt, or confidenceScore fields mutated.")
+    (:meaning "Guarantees that evidence records produced by the isco6_evidence pipeline maintain audit-ledger traceability and cannot be modified after ver"))
+
+  (class :isco6-agriculture-ops/HermesProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:isco6-agriculture-ops/DomainGovernedArtifact])
+    (:primary-key :isco6-agriculture-ops/entityId)
+    (:required [:isco6-agriculture-ops/entityId :isco6-agriculture-ops/profileSlug :isco6-agriculture-ops/soulDirective :isco6-agriculture-ops/cronSchedule :isco6-agriculture-ops/enabled :isco6-agriculture-ops/lastRunAt])
+    (:invariant "A HermesProfile with enabled=false must not have any cron jobs in its cronSchedule that target active GovernanceDirectives with severity=blo")
+    (:meaning "Enforces the contract between Hermes bot profiles and the governance layer, ensuring cron jobs execute only when the profile is enabled and"))
+
+  (class :isco6-agriculture-ops/PhysicsCase
+    (:extends [:kotoba/Resource])
+    (:implements [:isco6-agriculture-ops/DomainGovernedArtifact])
+    (:primary-key :isco6-agriculture-ops/entityId)
+    (:required [:isco6-agriculture-ops/entityId :isco6-agriculture-ops/caseName :isco6-agriculture-ops/scenarioType :isco6-agriculture-ops/simulationCount :isco6-agriculture-ops/lastModifiedAt])
+    (:invariant "A PhysicsCase must not reference EvidenceRecords from a different scenarioType than its own.")
+    (:meaning "Defines the boundary of agricultural scenario simulation within physics.edn, preventing cross-case data leakage between seedling-pot-setup a"))
+
+  (class :isco6-agriculture-ops/VendorArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:isco6-agriculture-ops/DomainGovernedArtifact])
+    (:primary-key :isco6-agriculture-ops/entityId)
+    (:required [:isco6-agriculture-ops/entityId :isco6-agriculture-ops/artifactName :isco6-agriculture-ops/pinnedVersion :isco6-agriculture-ops/licenseType :isco6-agriculture-ops/restrictedWasm])
+    (:invariant "A VendorArtifact with restrictedWasm=true must not change its pinnedVersion while any GovernanceDirective with severity=blocking is enforced")
+    (:meaning "Ensures that pinned vendor artifacts (kotoba-actor-runtime.js, kotoba-actor-consent.css) remain at their pinned version for the duration of"))
+
+  (class :isco6-agriculture-ops/GovernanceDirective
+    (:extends [:kotoba/Resource])
+    (:implements [:isco6-agriculture-ops/DomainGovernedArtifact])
+    (:primary-key :isco6-agriculture-ops/entityId)
+    (:required [:isco6-agriculture-ops/entityId :isco6-agriculture-ops/directiveType :isco6-agriculture-ops/severity :isco6-agriculture-ops/issuedAt :isco6-agriculture-ops/enforced])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A governance rule or policy directive issued by the agriculture-governor for compliance enforcement."))
+
+  (relation :isco6-agriculture-ops/workerEvidenceTrail
+    (:from :isco6-agriculture-ops/FarmWorkerProfile)
+    (:to :isco6-agriculture-ops/EvidenceRecord)
+    (:foreign-key :isco6-agriculture-ops/entityId))
+
+  (relation :isco6-agriculture-ops/profileGovernanceLink
+    (:from :isco6-agriculture-ops/HermesProfile)
+    (:to :isco6-agriculture-ops/GovernanceDirective)
+    (:foreign-key :isco6-agriculture-ops/entityId))
+
+  (relation :isco6-agriculture-ops/physicsCaseWorkerLink
+    (:from :isco6-agriculture-ops/PhysicsCase)
+    (:to :isco6-agriculture-ops/FarmWorkerProfile)
+    (:foreign-key :isco6-agriculture-ops/entityId))
+
+  (relation :isco6-agriculture-ops/vendorArtifactGovernanceLink
+    (:from :isco6-agriculture-ops/VendorArtifact)
+    (:to :isco6-agriculture-ops/GovernanceDirective)
+    (:foreign-key :isco6-agriculture-ops/entityId))
+
+  (relation :isco6-agriculture-ops/evidencePhysicsLink
+    (:from :isco6-agriculture-ops/EvidenceRecord)
+    (:to :isco6-agriculture-ops/PhysicsCase)
+    (:foreign-key :isco6-agriculture-ops/entityId))
+
+  (action :isco6-agriculture-ops/register-worker-profile
+    (:target :isco6-agriculture-ops/FarmWorkerProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new skilled agricultural, forestry or fishery worker profile with ISCO-08 code assignment and initial verification status."))
+
+  (action :isco6-agriculture-ops/verify-evidence-record
+    (:target :isco6-agriculture-ops/EvidenceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an evidence record as verified by the agriculture-governor after confidence score threshold is met."))
+
+  (action :isco6-agriculture-ops/trigger-isco6-evidence-run
+    (:target :isco6-agriculture-ops/HermesProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Manually triggers the isco6_evidence pipeline (Clojure or Python) to collect new evidence artifacts for the profile."))
+
+  (action :isco6-agriculture-ops/issue-governance-directive
+    (:target :isco6-agriculture-ops/GovernanceDirective)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues a new governance directive (fair-hiring, skills-mobility, or local-jobs) with specified severity and enforcement status."))
+
+  (action :isco6-agriculture-ops/pin-vendor-artifact
+    (:target :isco6-agriculture-ops/VendorArtifact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Pins a new or updated vendor artifact version for restricted-wasm-v1 compatibility tracking."))
+
+  (action :isco6-agriculture-ops/deactivate-worker-profile
+    (:target :isco6-agriculture-ops/FarmWorkerProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets the active status of a worker profile to false, halting evidence collection and Hermes scheduling for that worker."))
+
+)
