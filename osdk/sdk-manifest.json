@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-6-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco6",
+  "ontologySha256": "d1edc04d86ee4e4494ea20edf1549b88f9e80131f5e02c515c0923c48e6bba85",
+  "ontologyMetadataSha256": "54a0f3a1f4b6681e7ad42af1cd7b1c063a9c99cad44011fd51420b4c45677247",
+  "sdkTreeSha256": "631b79b23d4d37203d1757e88f6ea0fb28de59713e8fa44488da0b59a91f8be1",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "aaca292868fb9cf0d30646d6bfc7ac6292ef3c8730d23eb8ffb64340852bcf4b"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "cd0e6e269dd402c4b790a52576577f5b84f625a19c37da4a66137267c2512ab6"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "94db0c4be94fd4b5454ef4a56ca61bd035cf794a1d98d5046ccfe9f17abbfc1a"
+    },
+    {
+      "path": "sdk/ontology/actions/deactivateWorkerProfile.ts",
+      "sha256": "8dd4f4a6faa90d7a995a4a3f72fb246a66ec9881455272529e74d73d7a91077d"
+    },
+    {
+      "path": "sdk/ontology/actions/issueGovernanceDirective.ts",
+      "sha256": "cfa0f69b172ed48e8e2ea63acc0dffbe22fce1289530b378bd57d2367d6c5fe6"
+    },
+    {
+      "path": "sdk/ontology/actions/pinVendorArtifact.ts",
+      "sha256": "1c1ffc5c542c664882d8f5325a6da1dad6378846f685e6dcf50fe5fc1e4d8aaa"
+    },
+    {
+      "path": "sdk/ontology/actions/registerWorkerProfile.ts",
+      "sha256": "17c1dd0cb21d7f467d4fa14fafbd80ed100f58689eaffafc8b8202c2bc93ec07"
+    },
+    {
+      "path": "sdk/ontology/actions/triggerIsco6EvidenceRun.ts",
+      "sha256": "02e54e935c2ac49bcb68a39f93061028f0906d682cfe8e8c5369a8a8b3ac66c1"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyEvidenceRecord.ts",
+      "sha256": "076e6792a6898e30ce29be4f54e8fd0d0914caa90303408974c51181ded39d8f"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "16336f9d07845db8b9dad23a915036c70f77736f76be530d87f1ca753c5ff3c0"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "80c87c81fb187384066ce776e699c446d4548856cdbcef789418b4919e818d1d"
+    },
+    {
+      "path": "sdk/ontology/objects/EvidenceRecord.ts",
+      "sha256": "81817644b4893b24d161588224b22da69afef2a2411962a5fd821a565e24ae5f"
+    },
+    {
+      "path": "sdk/ontology/objects/FarmWorkerProfile.ts",
+      "sha256": "aa7d2a6a2ca4e1d5fa2fff1094ef17401f7b634f8baac4a66e0b3ad76fdcff5a"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernanceDirective.ts",
+      "sha256": "a828b0e80cd021e0ddc47cbf387306a6de42ab3942b5916aba61bea18148a28a"
+    },
+    {
+      "path": "sdk/ontology/objects/HermesProfile.ts",
+      "sha256": "76279dc50cc56447276b9ed52971302ca20f60f48690319346abe7806c70168c"
+    },
+    {
+      "path": "sdk/ontology/objects/PhysicsCase.ts",
+      "sha256": "e2b78a84a5a61acc1167b43105e7a62960d015827eaf0e7240adede17b8415b2"
+    },
+    {
+      "path": "sdk/ontology/objects/VendorArtifact.ts",
+      "sha256": "94e92a6648329f5f7d85838adbbfbe367e00be5da2dce22130c6463c6d2eb79f"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
