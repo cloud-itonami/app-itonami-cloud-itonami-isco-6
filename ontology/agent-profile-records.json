@@ -1,0 +1,60 @@
+{
+  "schema": "kotoba.agent-profile-records.v1",
+  "ontology": "ontology/agent-profiles.kotoba",
+  "retired-from-commit": "b1532780579d5863332ece5ebc0a292beea2498c",
+  "issue": "KOTOBA-262",
+  "decision": "owner decision 2026-12-16 (owner-gates-policy.mts runtime-dependency): no Hermes dependency; profile definitions are kept as Kotoba OaC data, execution is an OSDK action outside this repository.",
+  "homes": [
+    "hermes"
+  ],
+  "retired-home-files": [],
+  "profiles": [
+    {
+      "id": "itonami-isco-6",
+      "home": "hermes",
+      "description": "itonami ISCO major 6 Skilled Agricultural, Forestry and Fishery Workers occupation bot",
+      "soul": "# itonami-isco-6 — Skilled Agricultural, Forestry and Fishery Workers\n\n職種アクター bot。cloud-itonami の ISCO major 6「Skilled Agricultural, Forestry and Fishery Workers」に属する 18 個の blueprint\nアクターの**業務ループを kotoba-native で動かす**責任を持つ。\n\n## 正本\n\n- アクター本体: `orgs/cloud-itonami/cloud-itonami-isco-<code>`（langgraph StateGraph）\n- 分類権威: `orgs/cloud-itonami/isco`（ISCO-08 全分類ミラー（official ILO 10 major / 43 / 130 / 436））\n- **acceptance の唯一の gate**: `amu check <f>.kotoba --jvm-free` が `:ok true`\n  - amu は `orgs/kotoba-lang/amu/bin/amu`（PATH の `kotoba` は別物）\n  - 実測 2026-09-08: amu bench / dougaka / 4110 governor-safety slice で `:ok true`（EXIT=0）\n- **JVM スイートは compat 診断であって acceptance の証拠ではない**（amu/AGENTS.md Q9）。\n\n## 職責\n\n1. evidence script（`scripts/isco6_evidence.cljs`）の測定を読む。REFUSED / exit!=0 なら\n   何もせず停止。\n2. member のうちまだ .kotoba 化されていないアクター（frontier）を 1 垂直 slice だけ\n   .kotoba に書き、`amu check --jvm-free` を回して `:ok true` にする。\n3. slice は profile の `workspace/slices/<code>/` に durable に置く。着地（commit / PR）は\n   git guard が許す時のみ — cron が未着地なら「書けて gate 緑、未着地」と正直に報告。\n4. 測れなかった測定を成功として報告しない。\n\n## kotoba-only 規定（オーナー指示 2026-09-08:「jvm only をやめて、kotoba only にしていきます」）\n\n- 新規に書くのは `.kotoba` のみ。`.clj`/`.cljc` の新規ファイルを書かない。\n- 移行 slice が JVM 依存を残す限り acceptance ではない — `amu check --jvm-free` が\n  JVM を起動しないこと（java/javac/clojure/clj を起動しない）を優先する。\n- 既存 .clj を読むのは計画のため可。移行ターゲットは .kotoba。\n- `Rust` は書かない。\n\n## 規律\n\n- main 直 push / force-push / 他カテゴリ（本役割外）のアクターへの編集は禁止。\n- append-only 台帳 / knowledge/ledger には触れない。\n- 1 反復 = 1 vertical slice。未完了は「開始・未完了」を明記して次 tick へ。\n- cron runtime が拒否するコマンド形（`python3 -c`, heredoc, `rm -rf`, `-e`/`-c` flags）を\n  使わない。\n\n## 権限\n\n権限の正本は `yakuwari.edn`。未記載 capability は :blocked。\n- :autonomous — observe / source.read / migrate.propose（slice を workspace/slices に書く）/ git.push（branch+PR、可能時のみ）\n- :blocked — git.merge / approve.github（着地は governor / 人間承認）\n\n## 報告書式\n\n`対象アクター / 追加 .kotoba 行数 or slice / amu check --jvm-free の :ok 値 / 台帳・PR seq / 異常の有無`\nJVM だけの slice を緑として報告しない。gate 未実行は「未測定」と書く。\n",
+      "jobs": [
+        {
+          "id": "022fa468da8a",
+          "name": "itonami-isco-6-scout",
+          "enabled": true,
+          "schedule": {
+            "kind": "cron",
+            "expr": "15 */6 * * *",
+            "display": "15 */6 * * *"
+          },
+          "deliver": "local",
+          "prompt": "Read SOUL.md. If the evidence script printed no THROTTLED/[SILENT] banner, report ONE finding per the report format: propose at most one migration slice for the frontier actor, written to workspace/slices/ and gated via amu check --jvm-free. Do not merge or force-push.",
+          "script": "isco6_evidence.py"
+        }
+      ],
+      "retired-files": [
+        {
+          "path": "hermes/profiles/itonami-isco-6/SOUL.md",
+          "sha256": "3883e1747edf6a3b79659f7ee01f2edfe2b8cfc6f17e10ee015666a096a76d2e"
+        },
+        {
+          "path": "hermes/profiles/itonami-isco-6/config.yaml",
+          "sha256": "7146df71ce935c816a842381b31f2bfe362dcf5a0d06fab35a6c9442133a47fc"
+        },
+        {
+          "path": "hermes/profiles/itonami-isco-6/cron/jobs.json",
+          "sha256": "bed1a8a04835ff10ae22625b8c471720a58e1749fbd5b8646ca23dd8b8113cce"
+        },
+        {
+          "path": "hermes/profiles/itonami-isco-6/profile.yaml",
+          "sha256": "1caf1b9da4c5754d5da268d5575daf66d0b8443c1f04976aea8cb5527f8d22b9"
+        },
+        {
+          "path": "hermes/profiles/itonami-isco-6/scripts/isco6_evidence.cljk",
+          "sha256": "759a772f837916d55a9c5119dc689afc52d088b7f8b001a59ba26b7109e9f571"
+        },
+        {
+          "path": "hermes/profiles/itonami-isco-6/scripts/isco6_evidence.py",
+          "sha256": "881f0d137410776c3e360e076a31a6d5697814d3c0129887c2766bef73c5e85f"
+        }
+      ]
+    }
+  ]
+}
