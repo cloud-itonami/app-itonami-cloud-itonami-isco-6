@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FarmWorkerProfile } from './FarmWorkerProfile.js';
-import type { EvidenceRecord } from './EvidenceRecord.js';
+import type { Isco6SchemeEntry } from './Isco6SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PhysicsCase {
+export namespace Isco6Receipt {
   export type PropertyKeys =
-    | 'caseName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastModifiedAt'
-    | 'scenarioType'
-    | 'simulationCount'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly assignedWorkers: FarmWorkerProfile.ObjectSet;
-    readonly evidenceRecord: $SingleLinkAccessor<EvidenceRecord>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco6SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CaseName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly caseName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,12 +58,6 @@ export namespace PhysicsCase {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -75,21 +70,39 @@ export namespace PhysicsCase {
     /**
      *   property status: active
      *
-     *   display name: 'LastModifiedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScenarioType'
+     *   display name: 'ReceiptId'
      */
-    readonly scenarioType: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SimulationCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly simulationCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -102,38 +115,44 @@ export namespace PhysicsCase {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PhysicsCase, PhysicsCase.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco6Receipt, Isco6Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PhysicsCase.Props = keyof PhysicsCase.Props,
-  > = $Osdk.Instance<PhysicsCase, OPTIONS, K>;
+    K extends keyof Isco6Receipt.Props = keyof Isco6Receipt.Props,
+  > = $Osdk.Instance<Isco6Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PhysicsCase.Props = keyof PhysicsCase.Props,
+    K extends keyof Isco6Receipt.Props = keyof Isco6Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PhysicsCase extends $ObjectTypeDefinition {
+export interface Isco6Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PhysicsCase';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco6Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PhysicsCase.ObjectSet;
-    props: PhysicsCase.Props;
-    linksType: PhysicsCase.Links;
-    strictProps: PhysicsCase.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PhysicsCase';
-    description: 'A physics.edn case definition used to model agricultural scenarios such as seedling-pot setup or feed-bag delivery.';
-    displayName: 'Physics Case';
+    objectSet: Isco6Receipt.ObjectSet;
+    props: Isco6Receipt.Props;
+    linksType: Isco6Receipt.Links;
+    strictProps: Isco6Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco6Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-6.';
+    displayName: 'ISCO-6 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -141,25 +160,24 @@ export interface PhysicsCase extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedWorkers: $ObjectMetadata.Link<FarmWorkerProfile, true>;
-      evidenceRecord: $ObjectMetadata.Link<EvidenceRecord, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco6SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CaseName'
+       *   display name: 'CanonicalTargetId'
        */
-      caseName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -175,12 +193,6 @@ export interface PhysicsCase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -193,21 +205,39 @@ export interface PhysicsCase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastModifiedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScenarioType'
+       *   display name: 'ReceiptId'
        */
-      scenarioType: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SimulationCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      simulationCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,22 +250,28 @@ export interface PhysicsCase extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PhysicsCase';
+    rid: 'ri.Isco6Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PhysicsCase = {
+export const Isco6Receipt = {
   type: 'object',
-  apiName: 'PhysicsCase',
+  apiName: 'Isco6Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PhysicsCase',
+    rid: 'ri.Isco6Receipt',
   },
-} satisfies PhysicsCase & { internalDoNotUseMetadata: { rid: string } } as PhysicsCase;
+} satisfies Isco6Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco6Receipt;

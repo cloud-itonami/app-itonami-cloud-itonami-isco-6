@@ -1,6 +1,6 @@
-export { EvidenceRecord } from './objects/EvidenceRecord.js';
-export { FarmWorkerProfile } from './objects/FarmWorkerProfile.js';
-export { GovernanceDirective } from './objects/GovernanceDirective.js';
-export { HermesProfile } from './objects/HermesProfile.js';
-export { PhysicsCase } from './objects/PhysicsCase.js';
-export { VendorArtifact } from './objects/VendorArtifact.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco6ConceptNode } from './objects/Isco6ConceptNode.js';
+export { Isco6CrosswalkEdge } from './objects/Isco6CrosswalkEdge.js';
+export { Isco6Receipt } from './objects/Isco6Receipt.js';
+export { Isco6SchemeEntry } from './objects/Isco6SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
