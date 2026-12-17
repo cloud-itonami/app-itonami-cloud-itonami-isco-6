@@ -1,23 +1,16 @@
-export {
-  deactivateWorkerProfile,
-  issueGovernanceDirective,
-  pinVendorArtifact,
-  registerWorkerProfile,
-  triggerIsco6EvidenceRun,
-  verifyEvidenceRecord,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  EvidenceRecord,
-  FarmWorkerProfile,
-  GovernanceDirective,
-  HermesProfile,
-  PhysicsCase,
-  VendorArtifact,
+  RepositoryAnchor,
+  Isco6ConceptNode,
+  Isco6CrosswalkEdge,
+  Isco6Receipt,
+  Isco6SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
